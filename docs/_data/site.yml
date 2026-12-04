@@ -1,0 +1,12 @@
+# The home page reads everything it shows from the files in docs/.
+# These are the only values no file can supply. Edit them each semester.
+
+# Projects that now build a Software Bill of Materials (SBOM) automatically.
+sbom_builds: 16
+
+# Shown in the footer.
+semester: "Fall 2026"
+
+# Projects renamed on GitHub since an earlier snapshot: old name, then the name it has now.
+renamed:
+  enroll-dash: geo-enricher

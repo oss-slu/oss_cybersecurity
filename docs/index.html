@@ -1,36 +1,36 @@
-<!DOCTYPE html>
-<html lang=""en">
+---
+layout: null
+---
+<!doctype html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>DevSecOps @ Open Source with SLU</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Security @ Open Source with SLU</title>
+<meta name="description" content="The security team for Open Source with SLU. Every audit, guide and bill of materials the team produces is published here.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="assets/site.css">
 </head>
-
-<body class="light-theme">
-    <header>
-        <!-- Replace with your SLU logo file -->
-        <img src="slu-logo.png" alt="Saint Louis University Logo" class="logo">
-
-        <h1> Welcome to the DevSecOps @ Open Source with SLU Page</h1>
-    </header>
-    <section>
-      <h1> Security Policy </h1>
-      <p>Our team and the broader organization at Open Source with SLU is committed to providing safe and secure software products as part of our mission to contribute to open science and the broader open-source ecosystem. We thank all of our contributors and collaborators, both within and outside the organization, for helping us achieve this goal.</p>
-      <p>View our roadmap <a href="https://oss-slu.github.io/oss_cybersecurity/SOSS_Roadmap_Sp26.pdf">here</a>!</p>
-    </section>
-
-    <section>
-      <h2> Reporting a Vulnerability </h2>
-      <p>To report a vulnerabilty on one of our projects, please use Github's Security Advisory, following the formatting provided. Please make sure the projects that are affected are included, and if the vulnerability is a public exploit, please include references to the discloure.
-      A CVE number may also assist with determining the scope and impact of a vulnerability. Upon submitting the Security Advisory, a member of the Cybersecurity team will reach out to gather any more information, after which we will coordinate with the product team to apply a fix.
-      **Please do not post the vulnerability in the issues page!** We have an internal method for tracking the status of vulnerability reports and we will make a report once we are certain the vulnerability has been patched (citing the initial reporter unless you wish to remain anonomyous). 
-      But until we make a report, we ask that you refrain from publicly disclosing the vulnerability.
-
-      Currently the Github Security Advisory is the only public-facing method to privately disclose a vulnerability to the Cybersecurity team. We will update this document should another method become available/preferred.</p>
-      <a href="https://github.com/oss-slu/oss_cybersecurity/security/advisories/new" target="_blank">Report a Vulnerability</a>
-    </section>
-    <footer>
-      <p>- DevSecOps 2026</p>
-    </footer>
-  </body>
+<body>
+<div id="page">
+  <div class="plain">
+    <h1>Security @ Open Source with SLU</h1>
+    <p>We are the security team for Open Source with SLU. Every audit, guide and bill of materials we produce is published here.</p>
+    <p><a href="audits/code_futures_practice_matrix_fall2026.html">See the state of the projects</a></p>
+    <p>Found something? Report it privately, and please keep it out of public issues: <a href="https://github.com/oss-slu/oss_cybersecurity/security/advisories/new">report a vulnerability</a>.</p>
+  </div>
+</div>
+<!-- Filled in by GitHub's site build: every file in docs/, and the values from docs/_data/site.yml. assets/site.js reads it. -->
+<script type="application/json" id="site-data">
+{"files":[{% for f in site.static_files %}{"p":{{ f.path | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}],
+"pages":[{% for p in site.pages %}{"p":{{ p.path | jsonify }},"u":{{ p.url | jsonify }},"t":{{ p.title | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}],
+"sbom_builds":{{ site.data.site.sbom_builds | default: 16 | jsonify }},
+"semester":{{ site.data.site.semester | default: "Fall 2026" | jsonify }},
+"renamed":{{ site.data.site.renamed | jsonify }}}
+</script>
+<script src="assets/three.min.js"></script>
+<script src="assets/site.js"></script>
+</body>
 </html>
