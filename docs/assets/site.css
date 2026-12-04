@@ -319,7 +319,7 @@ body{background:#ECF2FC;-webkit-font-smoothing:antialiased}
 .lib{padding-block:calc(72px*var(--room))}
 .ng{padding-block:calc(52px*var(--room))}
 .h-edge .txt{padding-block:calc(64px*var(--room))}
-.h-edge .vis{min-height:calc(580px*(.55 + .45*var(--room)))}
+.h-edge .vis{min-height:calc(580px * (.55 + .45 * var(--room)))}
 .eyb{font:600 12px var(--fm);letter-spacing:.1em;text-transform:uppercase;color:var(--mut);display:flex;align-items:center;gap:12px;margin:0 0 20px}
 .eyb::before{content:"";width:26px;height:3px;border-radius:2px;background:var(--blue)}
 .a-on .eyb::before{background:var(--acc)}

@@ -35,11 +35,11 @@ function libEntry(path, url, title, size) {
   else if (folder === 'sbom') kind = 'S';
   else if (/policy|plan|risk|controls/i.test(base)) kind = 'P';
   else if (/report/i.test(base)) kind = 'R';
-  else if (/^(soss|henehan)|sprint|agreement|roadmap/i.test(base)) kind = 'T';
+  else if (/^(?:soss|henehan)/i.test(base) || /sprint|agreement|roadmap/i.test(base)) kind = 'T';
   else kind = 'O';
   if (!title) {
     var stem = base.replace(/\.(spdx\.json|ruleset\.json|json|pdf|md)$/i, '');
-    title = /^\d{4}-\d\d-\d\d/.test(stem) ? stem.replace('-snapshot', ' snapshot') : stem.replace(/[_-]+/g, ' ').replace(/^\s+|\s+$/g, '').replace(/^./, function (c) { return c.toUpperCase(); });
+    title = /^\d{4}-\d\d-\d\d/.test(stem) ? stem.replace('-snapshot', ' snapshot') : stem.replace(/[_-]+/g, ' ').trim().replace(/^./, function (c) { return c.toUpperCase(); });
   }
   return [kind, String(title), path, url, fmt, size || 0, ''];
 }
@@ -190,7 +190,7 @@ function pDoors(p) {
   var A = BLK.a, Gd = BLK.g, oa = S.da, og = S.dg, H = S.dCellH, inner;
   var docs = function (b) { return DOCS.slice(b.from, b.from + 3); }, icn = function (o) { return o.icon !== 'none' ? ico(o.icon, 'dic') : ''; }, sen = function (b, o, c) { return o.text ? '<p' + (c ? ' class="' + c + '"' : '') + '>' + b.p + '</p>' : ''; }, nu = function (o) { return o.num ? '<span class="bnum" aria-hidden="true">3</span>' : ''; };
   if (S.dlay === 'slant') {
-    var half = function (b, o, c) { return '<div class="' + c + ' blk tn-' + o.tone + '"><span class="zh">' + icn(o) + b.t + '</span>' + sen(b, o, 'zp') + docs(b).map(DOCROW).join('') + '</div>'; };
+    var half = function (b, o, c) { return '<div class="' + c + ' blk tn-' + o.tone + '"><span class="zh">' + icn(o) + b.t + '</span>' + sen(b, o, 'zp') + docs(b).map(function (d) { return DOCROW(d); }).join('') + '</div>'; };
     inner = '<div class="dzw" style="margin-top:' + S.dDown + 'px' + (S.dShadow ? ';filter:drop-shadow(0 ' + (6 + S.dShadow * .22).toFixed(1) + 'px ' + (10 + S.dShadow * .32).toFixed(1) + 'px rgba(0,36,77,' + (S.dShadow / 100 * .6).toFixed(2) + '))' : '') + '"><div class="dz" style="--dh:' + Math.round(H * 1.5) + 'px">' + half(A, oa, 'dz-a') + half(Gd, og, 'dz-b') + '</div></div>';
   } else if (S.dlay === 'hex') {
     var hx = function (b, o, row) { return docs(b).map(function (d, i) { var n = i * 2 + row; return '<a class="hx" href="' + BASE + d[1] + '" style="left:' + (n * 15.84).toFixed(2) + '%;top:' + (row ? 'calc(var(--hh)/2 + 3px)' : '0') + ';background:var(--tbg);color:var(--tfg)!important">' + ico(d[2]) + (S.dNum ? '<em>' + pad(i + 1) + '</em>' : '') + '<b>' + esc(d[0]) + '</b></a>'; }).join(''); };
