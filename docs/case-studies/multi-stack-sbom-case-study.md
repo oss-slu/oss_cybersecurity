@@ -6,7 +6,7 @@
 
 **Date:** December 7, 2026
 
-**Status:** Working draft — complete the evidence fields before submission.
+**Status:** Proposed case study for contributor and maintainer review.
 
 ## 1. Background and objective
 
@@ -22,16 +22,16 @@ I distinguish three outcomes: whether an implementation is present in a branch, 
 
 | Repository | PR reference | Created (UTC) | Merged (UTC) / status | Elapsed time | Verification evidence |
 | --- | --- | --- | --- | --- | --- |
-| core_desk | [#247](https://github.com/oss-slu/core_desk/pull/247) (initial SBOM); automation PR: **[FILL]** | **[FILL]** | **[FILL]** | **[FILL]** | **[FILL]** |
-| cv_zebrafish | [#141](https://github.com/oss-slu/cv_zebrafish/pull/141) | **[FILL]** | **[FILL]** | **[FILL]** | **[FILL]** |
-| pao_surgery_simulator | [#142](https://github.com/oss-slu/pao_surgery_simulator/pull/142) | **[FILL]** | 2026-11-09 23:09:41 UTC | **[FILL]** | Both SBOM attestations verified on 2026-12-07 |
-| oss-orb | [#11](https://github.com/oss-slu/oss-orb/pull/11) | **[FILL]** | Open at last observation on 2026-12-07; recheck before submission | **[FILL]** | PR generation passed; main-branch verification not established |
+| core_desk | [#247](https://github.com/oss-slu/core_desk/pull/247) (initial SBOM, closed without merge); [#255](https://github.com/oss-slu/core_desk/pull/255) (automation) | 2026-10-07 15:21:21 | 2026-10-07 19:14:37 — merged | 3 h 53 min 16 s | Automation PR merged; independent attestation verification not documented in the evidence collected here |
+| cv_zebrafish | [#141](https://github.com/oss-slu/cv_zebrafish/pull/141) | 2026-10-26 00:48:21 | 2026-10-27 23:04:38 — merged | 1 d 22 h 16 min 17 s | Automation PR merged; independent attestation verification not documented in the evidence collected here |
+| pao_surgery_simulator | [#142](https://github.com/oss-slu/pao_surgery_simulator/pull/142) | 2026-11-09 16:19:15 | 2026-11-09 23:09:41 — merged | 6 h 50 min 26 s | Both SBOM attestations verified on 2026-12-07 |
+| oss-orb | [#11](https://github.com/oss-slu/oss-orb/pull/11) | 2026-11-19 21:27:22 | Open as of 2026-12-07 | Approximately 18 days open | PR generation passed; main-branch verification not established |
 
 ## 3. Comparative implementation analysis
 
 ### core_desk: directory scanning versus build-oriented automation
 
-The initial `core_desk` contribution used Syft to generate an SPDX JSON inventory from a source directory without requiring Docker. This approach provided an accessible starting point for local analysis and allowed dependency documentation to be created independently of a full application build. Later automation work introduced build-oriented CI inventory and provenance practices. Confirm the precise workflow and target using the automation PR before describing the resulting scan as an image scan.
+The initial `core_desk` contribution used Syft to generate an SPDX JSON inventory from a source directory without requiring Docker. This approach provided an accessible starting point for local analysis and allowed dependency documentation to be created independently of a full application build. Later automation work introduced build-oriented CI inventory and provenance practices. The automation PR (#255) merged on October 7, whereas the initial SBOM PR (#247), opened September 21, was closed without merging. The exact scan target of the merged automation workflow and independent provenance verification were not confirmed in the evidence collected for this study; accordingly, I do not treat it as a verified container-image scan.
 
 The distinction is important because Syft's directory catalogers can detect declared dependencies as well as installed packages, while image catalogers focus on evidence present in the image. A directory scan may identify dependencies that never make it into a deployed image; a container scan may identify operating-system packages and installed components absent from the source checkout. Neither inventory is inherently superior without a defined objective. For deployment-oriented analysis, scanning the actual built artifact is generally a better match for the question of what is shipped. For early development, a directory scan can be useful before the build is available.
 
@@ -63,15 +63,13 @@ The SBOM generation checks, CodeQL and formatting passed in the observed PR resu
 | Provenance | Local output alone does not establish CI provenance | Attestations can associate the exact output with a workflow and repository |
 | Adoption | Useful even before a PR merges | Depends on CI checks, permissions, review and upstream integration |
 
-### Optional empirical inventory comparison (complete if evidence is available)
+### Limits of the inventory comparison
 
-Compare a clean source checkout with a matching built image or CI SBOM of the same commit and component. Record Syft versions, scan targets, platform and build settings. Use unique package name/version pairs or package URLs where available, compare intersection and differences, and inspect examples rather than treating raw counts as accuracy. If the CI file also scans a directory, call the comparison local-versus-CI directory scanning rather than source-versus-image. If comparable artifacts cannot be retrieved, state that the comparison is qualitative and do not claim measured inventory accuracy.
-
-**[FILL: observed package counts, representative differences, or an explicit explanation of why a controlled comparison could not be performed.]**
+The available evidence supports a qualitative comparison of scan targets and CI integration, not a controlled measurement of SBOM accuracy. I did not collect paired directory and built-artifact inventories generated from the same commit with comparable tool versions and configurations. Therefore, I cannot report reliable differences in package counts, inventory overlap, or completeness. A follow-up experiment could compare unique package URLs (or normalized package name/version pairs) across those paired inventories and investigate representative differences against package-manager and build records. A larger inventory alone would not establish greater accuracy.
 
 ### Merge velocity and delivery
 
-**[FILL: calculated merge times and open-PR age from the evidence table; identify the specific automation PR for core_desk.]**
+Of the four automation PRs, three had merged by December 7, 2026. CoreDesk #255 merged in approximately 3 hours 53 minutes, PAO #142 in 6 hours 50 minutes, and cv_zebrafish #141 in 46 hours 16 minutes. The median merge latency among these three merged PRs was approximately 6 hours 50 minutes. OSS-ORB #11 had remained open for approximately 18 days at the time of observation, with a failing SonarCloud check despite passing SBOM generation. Its elapsed open time is not a completed merge latency and is excluded from the median. The earlier CoreDesk #247 PR is also excluded because it was closed without merging. These timestamps came from `gh pr list --author @me --state all --json number,title,state,createdAt,mergedAt,url`, collected across the four repositories on December 7.
 
 The case studies illustrate that a passing workflow is only one aspect of successful delivery. Review availability, quality gates and repository policies can affect the integration of a change. With only four repositories and no controlled experiment, this analysis cannot determine that any one factor caused a difference in merge time.
 
@@ -83,11 +81,11 @@ My biggest takeaway from this work is that implementing a security control invol
 
 ## References
 
-- [OSS-SLU Supply-Chain Security Baseline](https://github.com/oss-slu/oss_cicd_automation/blob/main/Docs/Supply_Chain_Security_Baseline.md) — review against the current internal baseline before submission.
+- [OSS-SLU Supply-Chain Security Baseline](https://github.com/oss-slu/oss_cicd_automation/blob/main/Docs/Supply_Chain_Security_Baseline.md) — project implementation reference; current internal contents not independently rechecked for this study.
 - [Anchore: Syft package catalogers](https://oss.anchore.com/docs/guides/sbom/catalogers/)
 - [Anchore: Syft command-line reference](https://oss.anchore.com/docs/reference/syft/cli/)
 - [GitHub: Artifact attestations](https://docs.github.com/en/actions/concepts/security/artifact-attestations)
 - [GitHub: Using artifact attestations](https://docs.github.com/en/actions/how-tos/secure-your-work/use-artifact-attestations/use-artifact-attestations)
 - [GitHub CLI: gh attestation verify](https://cli.github.com/manual/gh_attestation_verify)
 
-Disclosure: Drafted with AI assistance; verify the evidence, complete the outstanding fields and personally review before submitting.
+Disclosure: Drafted with AI assistance using contributor-provided PR metadata and verification output; submitted for contributor and maintainer review.
